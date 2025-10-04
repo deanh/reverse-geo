@@ -1,0 +1,72 @@
+[
+  {
+    "latitude": 40.73061,
+    "longitude": -73.935242,
+    "country": "United States",
+    "country_code": "US",
+    "state": "New York",
+    "state_code": "US-NY",
+    "city": null,
+    "city_code": null
+  },
+  {
+    "latitude": 34.0522,
+    "longitude": -118.2437,
+    "country": "United States",
+    "country_code": "US",
+    "state": "California",
+    "state_code": "US-CA",
+    "city": "Los Angeles",
+    "city_code": ""
+  },
+  {
+    "latitude": 41.8781,
+    "longitude": -87.6298,
+    "country": "United States",
+    "country_code": "US",
+    "state": "Illinois",
+    "state_code": "US-IL",
+    "city": "Chicago",
+    "city_code": ""
+  },
+  {
+    "latitude": 29.7604,
+    "longitude": -95.3698,
+    "country": "United States",
+    "country_code": "US",
+    "state": "Texas",
+    "state_code": "US-TX",
+    "city": "Houston",
+    "city_code": ""
+  },
+  {
+    "latitude": 33.4484,
+    "longitude": -112.074,
+    "country": "United States",
+    "country_code": "US",
+    "state": "Arizona",
+    "state_code": "US-AZ",
+    "city": "Phoenix",
+    "city_code": ""
+  },
+  {
+    "latitude": 39.7392,
+    "longitude": -104.9903,
+    "country": "United States",
+    "country_code": "US",
+    "state": "Colorado",
+    "state_code": "US-CO",
+    "city": null,
+    "city_code": null
+  },
+  {
+    "latitude": 47.6062,
+    "longitude": -122.3321,
+    "country": "United States",
+    "country_code": "US",
+    "state": "Washington",
+    "state_code": "US-WA",
+    "city": "Seattle",
+    "city_code": ""
+  }
+]
