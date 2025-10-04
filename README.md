@@ -65,13 +65,13 @@ GRANT CREATE ON TABLESPACE reverse_geo_space TO reverse_geo;
 ### Install from GitHub
 
 ```bash
-pip install git+https://github.com/yourusername/reverse-geo.git
+pip install git+https://github.com/deanh/reverse-geo.git
 ```
 
 ### Install for local development
 
 ```bash
-git clone https://github.com/yourusername/reverse-geo.git
+git clone https://github.com/deanh/reverse-geo.git
 cd reverse-geo
 pip install -e .
 ```
