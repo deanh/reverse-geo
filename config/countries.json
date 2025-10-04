@@ -1,0 +1,11 @@
+{
+  "north_america": ["US", "CA", "MX"],
+  "south_america": ["BR"],
+  "europe": [
+    "AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR",
+    "DE", "GR", "HU", "IE", "IT", "LV", "LT", "LU", "MT", "NL",
+    "PL", "PT", "RO", "SK", "SI", "ES", "SE", "GB", "NO", "CH",
+    "IS", "AL", "BA", "XK", "ME", "MK", "RS"
+  ],
+  "asia_pacific": ["AU", "JP", "NZ", "SG"]
+}

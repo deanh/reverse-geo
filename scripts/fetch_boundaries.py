@@ -12,16 +12,15 @@ import urllib.request
 import urllib.error
 
 
-# ISO 3166-1 alpha-2 country codes
-COUNTRIES = {
-    "north_america": ["US", "CA"],
-    "europe": [
-        "AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR",
-        "DE", "GR", "HU", "IE", "IT", "LV", "LT", "LU", "MT", "NL",
-        "PL", "PT", "RO", "SK", "SI", "ES", "SE", "GB", "NO", "CH",
-        "IS", "AL", "BA", "XK", "ME", "MK", "RS"
-    ]
-}
+# Load countries from config file
+def load_countries():
+    """Load country list from config file."""
+    config_path = Path(__file__).parent.parent / "config" / "countries.json"
+    with open(config_path, 'r') as f:
+        return json.load(f)
+
+
+COUNTRIES = load_countries()
 
 # Admin levels: 2=country, 4=state/province, 8=city/municipality
 ADMIN_LEVELS = [2, 4, 8]

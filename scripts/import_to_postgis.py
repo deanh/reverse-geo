@@ -65,15 +65,27 @@ def create_database(db_config: dict, tablespace: str = None):
 
 
 def create_table(conn, tablespace: str = None):
-    """Create the boundaries table with spatial index."""
+    """Create the boundaries table with spatial index if it doesn't exist."""
     cursor = conn.cursor()
+
+    # Check if table exists
+    cursor.execute("""
+        SELECT EXISTS (
+            SELECT FROM information_schema.tables
+            WHERE table_name = 'boundaries'
+        )
+    """)
+    table_exists = cursor.fetchone()[0]
+
+    if table_exists:
+        print("✓ Table 'boundaries' already exists, skipping creation")
+        cursor.close()
+        return
 
     tablespace_clause = f" TABLESPACE {tablespace}" if tablespace else ""
 
     print(f"Creating boundaries table{' in tablespace ' + tablespace if tablespace else ''}...")
     cursor.execute(f"""
-        DROP TABLE IF EXISTS boundaries;
-
         CREATE TABLE boundaries (
             id SERIAL PRIMARY KEY,
             osm_id BIGINT NOT NULL,
@@ -255,22 +267,42 @@ def main():
     # Create table
     create_table(conn, tablespace)
 
-    # Import all countries
-    all_countries = COUNTRIES["north_america"] + COUNTRIES["europe"]
+    # Import all countries from all regions
+    all_countries = []
+    for region in COUNTRIES.values():
+        all_countries.extend(region)
     total_inserted = 0
 
-    print(f"\nImporting boundaries for {len(all_countries)} countries...")
+    # Check which countries are already imported
+    cursor = conn.cursor()
+    cursor.execute("SELECT DISTINCT country_code FROM boundaries")
+    existing_countries = {row[0] for row in cursor.fetchall()}
+    cursor.close()
+
+    # Filter out already imported countries
+    countries_to_import = [c for c in all_countries if c not in existing_countries]
+
+    if existing_countries:
+        print(f"\nAlready imported: {len(existing_countries)} countries")
+        print(f"  {', '.join(sorted(existing_countries))}")
+
+    if not countries_to_import:
+        print("\n✓ All countries already imported!")
+        conn.close()
+        return
+
+    print(f"\nImporting boundaries for {len(countries_to_import)} countries...")
     print(f"Admin levels: {ADMIN_LEVELS}")
     print("-" * 60)
 
-    for i, country_code in enumerate(all_countries, 1):
-        print(f"[{i}/{len(all_countries)}] {country_code}")
+    for i, country_code in enumerate(countries_to_import, 1):
+        print(f"[{i}/{len(countries_to_import)}] {country_code}")
 
         inserted = import_country(conn, country_code, ADMIN_LEVELS)
         total_inserted += inserted
 
         # Be nice to Overpass API
-        if i < len(all_countries):
+        if i < len(countries_to_import):
             time.sleep(5)
 
     conn.close()

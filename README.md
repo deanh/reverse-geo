@@ -238,9 +238,33 @@ This library uses **SRID 4326 (WGS 84)**, which is the standard for:
 - Connection pooling for concurrent requests
 - Scales well with proper database configuration
 
+## Adding More Countries
+
+To add additional countries, edit `config/countries.json` and add the ISO 3166-1 alpha-2 country codes:
+
+```json
+{
+  "north_america": ["US", "CA", "MX"],
+  "south_america": ["BR", "AR", "CL"],
+  "europe": [...],
+  "asia_pacific": ["AU", "JP", "NZ", "SG"],
+  "africa": ["ZA", "KE", "NG"]
+}
+```
+
+Then run the import script again:
+
+```bash
+uv run python scripts/import_to_postgis.py
+```
+
+The script will automatically skip countries already in the database and only fetch new ones.
+
+[ISO country code reference](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2)
+
 ## Limitations
 
-- Only covers US, Canada, and Europe
+- Coverage depends on countries configured in `config/countries.json`
 - Admin level 8 (city/municipality) may not be available for all locations
 - Boundary precision depends on OSM data quality
 - Does not include street-level geocoding
